@@ -11,232 +11,309 @@
       background: #0d1117;
       color: #c9d1d9;
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
+      padding: 20px 12px;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
       background: #0d1117;
     }
     #game-container {
       width: 100%;
-      max-width: 600px;
+      max-width: 720px;
       background: #161b22;
       border: 1px solid #30363d;
       border-radius: 8px;
       padding: 20px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
-    h1 {
-      text-align: center;
-      color: #f0f6fc;
-      margin-top: 0;
-      font-size: 24px;
-      letter-spacing: 2px;
+    h1 { text-align: center; color: #f0f6fc; margin: 0 0 14px; font-size: 24px; letter-spacing: 2px; }
+    #status { text-align: center; font-size: 16px; font-weight: bold; color: #e3b341; margin-bottom: 15px; min-height: 24px; }
+    #setup { padding: 14px; margin-bottom: 16px; border: 1px solid #30363d; border-radius: 6px; background: #0d1117; }
+    #setup h2 { margin: 0 0 10px; font-size: 15px; color: #f0f6fc; }
+    .setup-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+    .setup-row label { font-size: 12px; color: #8b949e; }
+    input, .small-btn {
+      color: #c9d1d9; background: #21262d; border: 1px solid #30363d; border-radius: 5px;
+      padding: 8px; font: inherit;
     }
+    input:focus { outline: 1px solid #58a6ff; border-color: #58a6ff; }
+    #new-player-name { flex: 1; min-width: 140px; }
+    #wolf-count { width: 76px; }
+    #roster { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .roster-chip { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border: 1px solid #30363d; border-radius: 5px; background: #21262d; font-size: 12px; }
+    .remove-player { border: 0; padding: 0 3px; color: #ff7b72; background: transparent; cursor: pointer; font-size: 16px; }
+    #setup-hint { color: #8b949e; font-size: 11px; margin: 9px 0 0; }
     #log {
-      height: 250px;
-      overflow-y: auto;
-      background: #010409;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 10px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      line-height: 1.5;
+      height: 300px; overflow-y: auto; background: #010409; border: 1px solid #30363d;
+      border-radius: 6px; padding: 10px; margin-bottom: 14px; font-size: 13px; line-height: 1.5;
     }
-    .log-entry { margin-bottom: 6px; }
+    .log-entry { margin-bottom: 7px; overflow-wrap: anywhere; }
     .log-entry.system { color: #8b949e; font-style: italic; }
     .log-entry.wolf { color: #ff7b72; }
     .log-entry.seer { color: #d2a8ff; }
     .log-entry.villager { color: #7ee787; }
     .log-entry.death { color: #ff7b72; font-weight: bold; }
     .log-entry.action { color: #58a6ff; font-weight: bold; }
-    #players-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    #players-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
     .player-btn {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #c9d1d9;
-      padding: 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 14px;
-      transition: all 0.2s;
-      position: relative;
+      background: #21262d; border: 1px solid #30363d; color: #c9d1d9; padding: 10px;
+      border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px; transition: all 0.2s;
     }
-    .player-btn:hover:not(:disabled) {
-      background: #30363d;
-      border-color: #8b949e;
-    }
+    .player-btn:hover:not(:disabled) { background: #30363d; border-color: #8b949e; }
     .player-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .player-btn.dead {
-      background: #2d1112;
-      border-color: #8b2c2c;
-      text-decoration: line-through;
-      color: #8b949e;
-    }
-    .player-btn.me {
-      border-color: #58a6ff;
-      box-shadow: 0 0 10px rgba(88, 166, 255, 0.2);
-    }
-    #status {
-      text-align: center;
-      font-size: 16px;
-      font-weight: bold;
-      color: #e3b341;
-      margin-bottom: 15px;
-      min-height: 24px;
-    }
-    #controls { display: flex; justify-content: center; }
-    button.action-btn {
-      background: #238636;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 6px;
-      font-size: 16px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: bold;
-      width: 100%;
-    }
-    button.action-btn:hover { background: #2ea043; }
-    button.action-btn:disabled {
-      background: #21262d;
-      color: #8b949e;
-      cursor: not-allowed;
-    }
+    .player-btn.dead { background: #2d1112; border-color: #8b2c2c; text-decoration: line-through; color: #8b949e; }
+    .player-btn.me { border-color: #58a6ff; }
+    #discussion-controls { display: none; padding: 12px; margin-bottom: 14px; border: 1px solid #30363d; border-radius: 6px; background: #0d1117; }
+    #chat-form { display: flex; gap: 8px; }
+    #chat-input { flex: 1; min-width: 0; }
+    #discussion-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+    #reveal-select { flex: 1; min-width: 170px; }
+    #controls { display: flex; justify-content: center; gap: 8px; }
+    button.action-btn, .small-btn { background: #238636; color: white; border: 0; padding: 10px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; font-family: inherit; font-weight: bold; }
+    button.action-btn { width: 100%; font-size: 16px; padding: 12px 24px; }
+    button.action-btn:hover, .small-btn:hover { background: #2ea043; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .secondary { background: #30363d !important; }
+    .secondary:hover { background: #484f58 !important; }
+    #validation { min-height: 17px; color: #ff7b72; font-size: 11px; margin-top: 6px; }
     @media (max-width: 520px) {
-      #game-container { padding: 14px; }
-      #log { height: 230px; }
+      body { padding: 10px 6px; }
+      #game-container { padding: 13px; }
+      #log { height: 270px; }
       #players-grid { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 19px; }
     }
   </style>
 </head>
 <body>
 <div id="game-container">
   <h1>WEREWOLF: AI EDITION</h1>
-  <div id="status">Click "Start Game" to begin</div>
+  <div id="status">Set up the village, then start the game.</div>
+
+  <section id="setup" aria-label="Game setup">
+    <h2>VILLAGE SETUP</h2>
+    <div class="setup-row">
+      <label for="new-player-name">Add AI player</label>
+      <input id="new-player-name" maxlength="18" placeholder="Player name" autocomplete="off">
+      <button id="add-player" class="small-btn" type="button">Add player</button>
+    </div>
+    <div id="roster" aria-live="polite"></div>
+    <div class="setup-row">
+      <label for="wolf-count">Werewolves</label>
+      <input id="wolf-count" type="number" min="1" value="2">
+      <span id="player-count-label"></span>
+    </div>
+    <div id="validation" role="status"></div>
+    <p id="setup-hint">You play as the Seer. Add or remove AI players; the player count includes you.</p>
+  </section>
+
   <div id="log" aria-live="polite"></div>
   <div id="players-grid"></div>
+
+  <section id="discussion-controls" aria-label="Village discussion">
+    <form id="chat-form">
+      <input id="chat-input" maxlength="180" placeholder="Say something to the village…" autocomplete="off">
+      <button class="small-btn" type="submit">Send</button>
+    </form>
+    <div id="discussion-actions">
+      <select id="reveal-select" aria-label="Inspection result to reveal"></select>
+      <button id="reveal-button" class="small-btn secondary" type="button">Reveal result</button>
+      <button id="vote-now" class="small-btn" type="button">Start voting</button>
+    </div>
+  </section>
+
   <div id="controls">
-    <button id="main-btn" class="action-btn" onclick="startGame()">Start Game</button>
+    <button id="main-btn" class="action-btn" type="button">Start Game</button>
   </div>
 </div>
 <script>
-  // Game State
+  // Game state and configuration
   let players = [];
   let phase = "start";
   let playerRole = "Seer";
   let playerAlive = true;
   let roundNumber = 0;
   let revealedRoles = new Map();
-  let seerNotes = [];
-  let chatterTimer = null;
+  let seerNotes = new Map();
+  let chatTimer = null;
+  let gameConfig = { wolves: 2 };
+  let lastPublicClaim = null;
 
-  const names = ["Alice", "Bob", "Charlie", "Diana", "Evan"];
+  let configuredNames = ["Alice", "Bob", "Charlie", "Diana", "Evan"];
+  const MAX_AI_PLAYERS = 20;
+
+  const elements = {
+    setup: document.getElementById("setup"),
+    roster: document.getElementById("roster"),
+    nameInput: document.getElementById("new-player-name"),
+    addPlayer: document.getElementById("add-player"),
+    wolfCount: document.getElementById("wolf-count"),
+    playerCount: document.getElementById("player-count-label"),
+    validation: document.getElementById("validation"),
+    log: document.getElementById("log"),
+    grid: document.getElementById("players-grid"),
+    status: document.getElementById("status"),
+    mainButton: document.getElementById("main-btn"),
+    discussion: document.getElementById("discussion-controls"),
+    chatForm: document.getElementById("chat-form"),
+    chatInput: document.getElementById("chat-input"),
+    revealSelect: document.getElementById("reveal-select"),
+    revealButton: document.getElementById("reveal-button"),
+    voteNow: document.getElementById("vote-now")
+  };
 
   function log(text, type = "system") {
-    const logEl = document.getElementById("log");
     const entry = document.createElement("div");
     entry.className = `log-entry ${type}`;
     entry.textContent = text;
-    logEl.appendChild(entry);
-    logEl.scrollTop = logEl.scrollHeight;
+    elements.log.appendChild(entry);
+    // Bound the transcript in long games.
+    while (elements.log.children.length > 180) elements.log.removeChild(elements.log.firstChild);
+    elements.log.scrollTop = elements.log.scrollHeight;
   }
 
   function updateStatus(text) {
-    document.getElementById("status").textContent = text;
+    elements.status.textContent = text;
   }
 
   function alivePlayers() {
     return players.filter(player => player.alive);
   }
 
-  function aliveNonWolves() {
-    return players.filter(player => player.alive && player.role !== "Werewolf");
+  function updateSetup() {
+    elements.roster.replaceChildren();
+    configuredNames.forEach((name, index) => {
+      const chip = document.createElement("span");
+      chip.className = "roster-chip";
+      const label = document.createElement("span");
+      label.textContent = name;
+      const remove = document.createElement("button");
+      remove.className = "remove-player";
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Remove ${name}`);
+      remove.disabled = configuredNames.length <= 2;
+      remove.addEventListener("click", () => {
+        if (configuredNames.length <= 2) return;
+        configuredNames.splice(index, 1);
+        updateSetup();
+      });
+      chip.append(label, remove);
+      elements.roster.appendChild(chip);
+    });
+
+    const total = configuredNames.length + 1;
+    elements.playerCount.textContent = `${total} total players (${configuredNames.length} AI + you)`;
+    elements.wolfCount.max = String(Math.max(1, total - 2));
+    elements.wolfCount.value = String(Math.min(Number(elements.wolfCount.value) || 1, Number(elements.wolfCount.max)));
+    elements.addPlayer.disabled = configuredNames.length >= MAX_AI_PLAYERS;
+    validateSetup();
   }
 
-  function renderPlayers(clickable = false, actionText = "") {
-    const grid = document.getElementById("players-grid");
-    grid.innerHTML = "";
+  function validateSetup() {
+    const total = configuredNames.length + 1;
+    const wolfCount = Number(elements.wolfCount.value);
+    const valid = configuredNames.length >= 2 && Number.isInteger(wolfCount) && wolfCount >= 1 && wolfCount < total - wolfCount;
+    elements.validation.textContent = valid
+      ? ""
+      : "Choose at least 2 AI players and enough non-wolves for a fair game.";
+    elements.mainButton.disabled = !valid || (phase !== "start" && phase !== "gameover");
+    return valid;
+  }
 
+  elements.addPlayer.addEventListener("click", () => {
+    const name = elements.nameInput.value.trim();
+    if (!name) {
+      elements.validation.textContent = "Enter a name for the new player.";
+      elements.nameInput.focus();
+      return;
+    }
+    if (configuredNames.length >= MAX_AI_PLAYERS) {
+      elements.validation.textContent = `The village is limited to ${MAX_AI_PLAYERS} AI players.`;
+      return;
+    }
+    if (configuredNames.some(existing => existing.toLowerCase() === name.toLowerCase()) || name.toLowerCase() === "you") {
+      elements.validation.textContent = "Each player needs a unique name (and 'You' is reserved).";
+      return;
+    }
+    configuredNames.push(name);
+    elements.nameInput.value = "";
+    updateSetup();
+    elements.nameInput.focus();
+  });
+
+  elements.nameInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      elements.addPlayer.click();
+    }
+  });
+  elements.wolfCount.addEventListener("input", validateSetup);
+  elements.mainButton.addEventListener("click", startGame);
+  elements.voteNow.addEventListener("click", showVoteControls);
+  elements.revealButton.addEventListener("click", revealInspection);
+
+  function renderPlayers(clickable = false, actionText = "") {
+    elements.grid.replaceChildren();
     const allPlayers = [
       { name: "You", isMe: true, alive: playerAlive, role: playerRole },
       ...players
     ];
 
-    allPlayers.forEach(player => {
+    for (const player of allPlayers) {
       const button = document.createElement("button");
       button.className = `player-btn ${player.isMe ? "me" : ""} ${!player.alive ? "dead" : ""}`;
-      const revealedRole = revealedRoles.get(player.name);
-      button.textContent = revealedRole ? `${player.name} · ${revealedRole}` : player.name;
-
-      if (!player.alive || player.isMe || !clickable) {
-        button.disabled = true;
-      } else {
-        button.disabled = false;
-        button.onclick = () => handlePlayerClick(player, actionText);
-      }
-      grid.appendChild(button);
-    });
+      const publicRole = revealedRoles.get(player.name);
+      button.textContent = `${player.name}${publicRole ? ` · ${publicRole}` : ""}${!player.alive ? " · DEAD" : ""}`;
+      button.disabled = !player.alive || player.isMe || !clickable;
+      if (!button.disabled) button.addEventListener("click", () => handlePlayerClick(player, actionText));
+      elements.grid.appendChild(button);
+    }
   }
 
   function handlePlayerClick(target, actionText) {
     if (!target.alive) return;
-
     if (actionText === "Inspect" && phase === "night") {
       phase = "night_wolves";
       const role = target.role === "Werewolf" ? "Werewolf" : "Villager";
-      revealedRoles.set(target.name, role);
-      seerNotes.push(`${target.name} is a ${role}.`);
+      seerNotes.set(target.name, role);
       renderPlayers(false);
       log(`SEER: You inspected ${target.name}. They are a ${role.toUpperCase()}!`, "seer");
-      log("You memorize the result. Decide whether to reveal it during the village discussion.", "system");
-      window.setTimeout(wolvesTurn, 1100);
+      window.setTimeout(wolvesTurn, 900);
     } else if (actionText === "Vote" && phase === "vote") {
       processVote(target.name);
     }
   }
 
   function startGame() {
-    if (chatterTimer) {
-      window.clearInterval(chatterTimer);
-      chatterTimer = null;
-    }
-    document.getElementById("log").innerHTML = "";
-    document.getElementById("main-btn").style.display = "none";
+    if (!validateSetup()) return;
+    stopChatTimer();
+    elements.log.replaceChildren();
+    elements.discussion.style.display = "none";
+    elements.setup.style.display = "none";
+    elements.mainButton.style.display = "none";
     playerAlive = true;
     roundNumber = 0;
     revealedRoles = new Map();
-    seerNotes = [];
+    seerNotes = new Map();
+    lastPublicClaim = null;
+    gameConfig.wolves = Number(elements.wolfCount.value);
 
-    // Assign exactly two wolves, then shuffle roles across the bot names.
-    const roles = ["Werewolf", "Werewolf", "Villager", "Villager", "Villager"];
+    const roles = Array(configuredNames.length).fill("Villager");
+    for (let i = 0; i < gameConfig.wolves; i++) roles[i] = "Werewolf";
     for (let i = roles.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [roles[i], roles[j]] = [roles[j], roles[i]];
     }
+    players = configuredNames.map((name, index) => ({ name, alive: true, role: roles[index] }));
 
-    players = names.map((name, i) => ({
-      name,
-      alive: true,
-      role: roles[i],
-      suspicion: Math.random()
-    }));
-
-    playerRole = "Seer";
     log("Welcome to the village. You are the SEER.", "system");
-    log("There are 2 Werewolves among the 5 other players.", "system");
-    log("At night, inspect one living player. During the day, your inspection result is yours to share.", "system");
-
+    log(`There are ${gameConfig.wolves} Werewolf${gameConfig.wolves === 1 ? "" : "s"} among ${players.length} AI players.`, "system");
+    log("Inspect someone each night. In the day, use chat to make a claim or reveal your result; the AI will react and vote.", "system");
     phase = "night";
     startNight();
   }
@@ -245,6 +322,7 @@
     if (phase === "gameover") return;
     roundNumber++;
     phase = "night";
+    elements.discussion.style.display = "none";
     updateStatus(`NIGHT ${roundNumber}: Choose someone to inspect.`);
     renderPlayers(true, "Inspect");
   }
@@ -253,25 +331,21 @@
     if (phase !== "night_wolves") return;
     log("You go to sleep. The Werewolves wake up...", "system");
 
-    const wolves = players.filter(player => player.alive && player.role === "Werewolf");
-    const targets = players
-      .filter(player => player.alive && player.role !== "Werewolf")
-      .map(player => ({ name: player.name, isMe: false, targetRef: player }));
+    const wolvesAlive = players.some(player => player.alive && player.role === "Werewolf");
+    const targets = players.filter(player => player.alive && player.role !== "Werewolf");
+    if (playerAlive) targets.push({ name: "You", isMe: true });
 
-    if (playerAlive) targets.push({ name: "You", isMe: true, targetRef: null });
-
-    if (wolves.length > 0 && targets.length > 0) {
+    if (wolvesAlive && targets.length) {
       const victim = targets[Math.floor(Math.random() * targets.length)];
       if (victim.isMe) {
         playerAlive = false;
         endGame("Werewolves", "You were killed in your sleep!");
         return;
       }
-      victim.targetRef.alive = false;
+      victim.alive = false;
       log(`The Werewolves killed ${victim.name} in the night!`, "death");
     }
-
-    window.setTimeout(startDay, 1300);
+    window.setTimeout(startDay, 1100);
   }
 
   function startDay() {
@@ -281,76 +355,168 @@
     checkWinCondition();
     if (phase === "gameover") return;
 
-    updateStatus(`DAY ${roundNumber}: Discuss and vote.`);
-    log("The village gathers to discuss the night's events.", "system");
-
-    // The Seer's private inspection result stays visible to the human player.
-    if (seerNotes.length) {
-      log(`Your notes: ${seerNotes.join(" | ")}`, "seer");
-    }
-
-    // Give each living AI a discussion turn, then enable the player's vote.
-    const speakers = alivePlayers();
-    const discussionLines = speakers.map(speaker => makeDiscussionLine(speaker));
-    let index = 0;
-    chatterTimer = window.setInterval(() => {
-      if (phase !== "day" || index >= discussionLines.length) {
-        window.clearInterval(chatterTimer);
-        chatterTimer = null;
-        if (phase === "day") showVoteControls();
-        return;
-      }
-      const line = discussionLines[index++];
-      log(line.text, line.type);
-      if (index >= discussionLines.length) {
-        window.clearInterval(chatterTimer);
-        chatterTimer = null;
-        window.setTimeout(() => {
-          if (phase === "day") showVoteControls();
-        }, 500);
-      }
-    }, 850);
+    updateStatus(`DAY ${roundNumber}: Discuss, share evidence, then start the vote.`);
+    elements.discussion.style.display = "block";
+    elements.chatInput.value = "";
+    updateRevealOptions();
+    log("The village gathers. You can speak freely, or reveal an inspection result to make the AI consider it in discussion and voting.", "system");
+    if (seerNotes.size) log(`Private Seer notes: ${[...seerNotes].map(([name, role]) => `${name}: ${role}`).join(" · ")}`, "seer");
+    renderPlayers(false);
+    queueAIChat();
   }
 
-  function makeDiscussionLine(speaker) {
-    const otherAlive = alivePlayers().filter(player => player.name !== speaker.name);
-    const randomOther = otherAlive.length
-      ? otherAlive[Math.floor(Math.random() * otherAlive.length)]
-      : null;
+  function updateRevealOptions() {
+    elements.revealSelect.replaceChildren();
+    const unrevealed = [...seerNotes].filter(([name]) => !revealedRoles.has(name));
+    if (!unrevealed.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = seerNotes.size ? "All results revealed" : "No inspection results yet";
+      elements.revealSelect.appendChild(option);
+      elements.revealButton.disabled = true;
+      return;
+    }
+    for (const [name, role] of unrevealed) {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = `Reveal ${name}: ${role}`;
+      elements.revealSelect.appendChild(option);
+    }
+    elements.revealButton.disabled = false;
+  }
 
-    // A bot that was inspected can react when the Seer publicly accuses it.
-    const knownRole = revealedRoles.get(speaker.name);
-    const accused = seerNotes.some(note => note.startsWith(`${speaker.name} is a Werewolf`));
-    const lines = [];
+  function revealInspection() {
+    if (phase !== "day") return;
+    const name = elements.revealSelect.value;
+    const role = seerNotes.get(name);
+    if (!role || revealedRoles.has(name)) return;
+    revealedRoles.set(name, role);
+    lastPublicClaim = { name, role };
+    log(`You: I'm the Seer. I inspected ${name}; they are a ${role.toUpperCase()}!`, "seer");
+    renderPlayers(false);
+    updateRevealOptions();
+    queueAIChat(true);
+  }
 
-    if (speaker.role === "Werewolf") {
-      lines.push(
-        { text: `${speaker.name}: I think we should focus on evidence, not guesses.`, type: "wolf" },
-        { text: `${speaker.name}: ${randomOther ? randomOther.name : "Someone"} has been awfully quiet.`, type: "wolf" },
-        { text: `${speaker.name}: I was asleep all night. I saw nothing.`, type: "wolf" }
-      );
-      if (accused) lines.push({ text: `${speaker.name}: That's a lie! The Seer is trying to frame me.`, type: "wolf" });
-    } else {
-      lines.push(
-        { text: `${speaker.name}: I don't trust ${randomOther ? randomOther.name : "anyone"}.`, type: "villager" },
-        { text: `${speaker.name}: We need to compare what everyone says.`, type: "villager" },
-        { text: `${speaker.name}: I was asleep, but I heard movement outside.`, type: "villager" },
-        { text: `${speaker.name}: Has anyone found something worth sharing?`, type: "villager" }
-      );
-      if (knownRole === "Werewolf") {
-        lines.push({ text: `${speaker.name}: I agree, ${speaker.name} looks suspicious.`, type: "villager" });
+  elements.chatForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (phase !== "day") return;
+    const message = elements.chatInput.value.trim();
+    if (!message) return;
+    log(`You: ${message}`, "action");
+    elements.chatInput.value = "";
+    queueAIChat(true, message);
+  });
+
+  function queueAIChat(replyNow = false, userMessage = "") {
+    if (phase !== "day") return;
+    if (replyNow) {
+      stopChatTimer();
+      chatTimer = window.setTimeout(() => {
+        chatTimer = null;
+        if (phase === "day") runAIChatTurn(userMessage);
+      }, 450);
+      return;
+    }
+    if (chatTimer) return;
+    chatTimer = window.setTimeout(() => {
+      chatTimer = null;
+      if (phase === "day") {
+        runAIChatTurn("");
+        queueAIChat();
       }
+    }, 1900);
+  }
+
+  function stopChatTimer() {
+    if (chatTimer) {
+      window.clearTimeout(chatTimer);
+      chatTimer = null;
+    }
+  }
+
+  function runAIChatTurn(userMessage) {
+    const speakers = alivePlayers();
+    if (!speakers.length) return;
+    const speaker = speakers[Math.floor(Math.random() * speakers.length)];
+    const line = makeDiscussionLine(speaker, userMessage);
+    log(line.text, line.type);
+  }
+
+  function makeDiscussionLine(speaker, userMessage = "") {
+    const livingOthers = alivePlayers().filter(player => player.name !== speaker.name);
+    const other = livingOthers.length ? livingOthers[Math.floor(Math.random() * livingOthers.length)] : null;
+    const claim = lastPublicClaim;
+    const publiclyAccused = claim && claim.role === "Werewolf" && claim.name === speaker.name;
+    const knownWolf = claim && claim.role === "Werewolf" ? players.find(player => player.name === claim.name) : null;
+    const knownSafe = claim && claim.role === "Villager" ? claim.name : null;
+
+    if (userMessage) {
+      const text = userMessage.toLowerCase();
+      if (publiclyAccused && speaker.role === "Werewolf") {
+        return { text: `${speaker.name}: I disagree. Anyone could claim to be the Seer—don't let one accusation decide everything.`, type: "wolf" };
+      }
+      if (knownWolf && speaker.role !== "Werewolf") {
+        return { text: `${speaker.name}: If the inspection is genuine, we should take ${knownWolf.name} seriously. What does everyone else think?`, type: "villager" };
+      }
+      if (text.includes("werewolf") || text.includes("wolf") || text.includes("seer") || text.includes("inspect")) {
+        return speaker.role === "Werewolf"
+          ? { text: `${speaker.name}: That's a serious claim. We need to hear the evidence before we vote.`, type: "wolf" }
+          : { text: `${speaker.name}: Thanks for sharing. I'll keep that in mind when we vote.`, type: "villager" };
+      }
+      return speaker.role === "Werewolf"
+        ? { text: `${speaker.name}: I hear you, but we should be careful not to rush into a vote.`, type: "wolf" }
+        : { text: `${speaker.name}: That's helpful. ${other ? `What do you think, ${other.name}?` : "Let's compare everyone's stories."}`, type: "villager" };
     }
 
-    return lines[Math.floor(Math.random() * lines.length)];
+    if (publiclyAccused && speaker.role === "Werewolf") {
+      return { text: `${speaker.name}: The Seer could be lying! Don't vote for me just because they said so.`, type: "wolf" };
+    }
+    if (claim && claim.role === "Werewolf" && speaker.role !== "Werewolf") {
+      const variants = [
+        `${speaker.name}: ${claim.name} was inspected as a Werewolf. We should vote for ${claim.name}.`,
+        `${speaker.name}: The Seer's result points to ${claim.name}; that's our strongest evidence.`,
+        `${speaker.name}: I believe the inspection. ${claim.name} should answer for this.`
+      ];
+      return { text: variants[Math.floor(Math.random() * variants.length)], type: "villager" };
+    }
+    if (claim && claim.role === "Villager" && speaker.role !== "Werewolf") {
+      return { text: `${speaker.name}: ${claim.name} was cleared by an inspection. Let's focus on someone else${other ? `, perhaps ${other.name}` : ""}.`, type: "villager" };
+    }
+
+    if (speaker.role === "Werewolf") {
+      const lines = [
+        `I was asleep all night; I couldn't have attacked anyone.`,
+        `We need more than suspicion before we execute somebody.`,
+        `${other ? `${other.name} has been awfully quiet.` : "Someone here is hiding something."}`,
+        `I think ${other ? other.name : "we"} should explain their story.`,
+        `The Seer should share evidence if they have any.`,
+        `A random vote helps the Werewolves. Think carefully.`
+      ];
+      return { text: `${speaker.name}: ${lines[Math.floor(Math.random() * lines.length)]}`, type: "wolf" };
+    }
+
+    const lines = [
+      `I don't trust ${other ? other.name : "anyone"} yet.`,
+      `We need to compare everyone's stories before voting.`,
+      `I heard movement outside last night, but I couldn't see who it was.`,
+      `Has anyone noticed ${other ? other.name : "someone"} acting strangely?`,
+      `If the Seer has a result, now would be a good time to share it.`,
+      `Let's not waste the day. What evidence do we actually have?`,
+      `The Werewolves benefit if we turn on each other without proof.`,
+      `I was in my house all night. I have no way to prove it, though.`
+    ];
+    return { text: `${speaker.name}: ${lines[Math.floor(Math.random() * lines.length)]}`, type: "villager" };
   }
 
   function showVoteControls() {
     if (phase !== "day") return;
+    stopChatTimer();
     phase = "vote";
-    updateStatus("VOTE: Who should be executed?");
+    elements.discussion.style.display = "none";
+    updateStatus("VOTE: Choose one living player to execute.");
     renderPlayers(true, "Vote");
-    log("Choose one living player to vote out.", "action");
+    log("Voting is open. The AI will vote too.", "action");
   }
 
   function processVote(playerName) {
@@ -359,14 +525,13 @@
     renderPlayers(false);
     log(`You voted to execute ${playerName}.`, "action");
 
-    const aliveBots = alivePlayers();
     const candidates = [
-      ...aliveBots.map(player => ({ name: player.name, role: player.role })),
+      ...alivePlayers().map(player => ({ name: player.name, role: player.role })),
       ...(playerAlive ? [{ name: "You", role: playerRole }] : [])
     ];
     const votes = new Map([[playerName, 1]]);
 
-    for (const voter of aliveBots) {
+    for (const voter of alivePlayers()) {
       let choices;
       if (voter.role === "Werewolf") {
         choices = candidates.filter(candidate => candidate.role !== "Werewolf");
@@ -374,9 +539,30 @@
         choices = candidates.filter(candidate => candidate.name !== voter.name);
       }
       if (!choices.length) continue;
-      const choice = choices[Math.floor(Math.random() * choices.length)].name;
-      votes.set(choice, (votes.get(choice) || 0) + 1);
-      log(`${voter.name} votes for ${choice}.`, voter.role === "Werewolf" ? "wolf" : "villager");
+
+      // Public Seer evidence strongly influences AI villagers; wolves deflect where possible.
+      let choice;
+      if (voter.role !== "Werewolf" && lastPublicClaim?.role === "Werewolf") {
+        const accusedCandidate = choices.find(candidate => candidate.name === lastPublicClaim.name);
+        choice = accusedCandidate && Math.random() < 0.82
+          ? accusedCandidate
+          : choices[Math.floor(Math.random() * choices.length)];
+      } else if (voter.role === "Werewolf" && lastPublicClaim?.role === "Werewolf") {
+        const alternatives = choices.filter(candidate => candidate.name !== lastPublicClaim.name);
+        choice = alternatives.length
+          ? alternatives[Math.floor(Math.random() * alternatives.length)]
+          : choices[Math.floor(Math.random() * choices.length)];
+      } else if (voter.role !== "Werewolf" && lastPublicClaim?.role === "Villager") {
+        const alternatives = choices.filter(candidate => candidate.name !== lastPublicClaim.name);
+        choice = alternatives.length
+          ? alternatives[Math.floor(Math.random() * alternatives.length)]
+          : choices[Math.floor(Math.random() * choices.length)];
+      } else {
+        choice = choices[Math.floor(Math.random() * choices.length)];
+      }
+
+      votes.set(choice.name, (votes.get(choice.name) || 0) + 1);
+      log(`${voter.name} votes for ${choice.name}.`, voter.role === "Werewolf" ? "wolf" : "villager");
     }
 
     const highestVote = Math.max(...votes.values());
@@ -390,7 +576,6 @@
         endGame("Werewolves", "The village voted to execute you.");
         return;
       }
-
       const victim = players.find(player => player.name === executed && player.alive);
       if (victim) {
         victim.alive = false;
@@ -400,42 +585,39 @@
     }
 
     window.setTimeout(() => {
-      if (phase === "gameover") return;
+      if (phase !== "resolving_vote") return;
       checkWinCondition();
       if (phase !== "gameover") startNight();
     }, 1800);
   }
 
   function checkWinCondition() {
-    const aliveWolves = players.filter(player => player.alive && player.role === "Werewolf").length;
-    const aliveVillagers = players.filter(player => player.alive && player.role === "Villager").length;
-    const totalVillagers = aliveVillagers + (playerAlive ? 1 : 0);
-
-    if (aliveWolves === 0) {
+    const wolvesAlive = players.filter(player => player.alive && player.role === "Werewolf").length;
+    const nonWolvesAlive = players.filter(player => player.alive && player.role !== "Werewolf").length + (playerAlive ? 1 : 0);
+    if (wolvesAlive === 0) {
       endGame("Villagers", "You successfully eliminated all Werewolves!");
-    } else if (aliveWolves >= totalVillagers) {
-      endGame("Werewolves", "The Werewolves have taken over the village!");
+    } else if (wolvesAlive >= nonWolvesAlive) {
+      endGame("Werewolves", "The Werewolves have reached parity and taken over the village!");
     }
   }
 
   function endGame(winner, message) {
     if (phase === "gameover") return;
     phase = "gameover";
-    if (chatterTimer) {
-      window.clearInterval(chatterTimer);
-      chatterTimer = null;
-    }
+    stopChatTimer();
+    elements.discussion.style.display = "none";
     updateStatus(`GAME OVER: ${winner} Win!`);
     log(message, winner === "Villagers" ? "villager" : "death");
+    // Reveal the full roster at the end so players can see the roles.
+    for (const player of players) revealedRoles.set(player.name, player.role);
     renderPlayers(false);
-
-    const button = document.getElementById("main-btn");
-    button.style.display = "block";
-    button.textContent = "Play Again";
-    button.onclick = startGame;
+    elements.setup.style.display = "block";
+    elements.mainButton.style.display = "block";
+    elements.mainButton.textContent = "Play Again";
+    updateSetup();
   }
 
-  // Initialize empty grid on load
+  updateSetup();
   renderPlayers(false);
 </script>
 </body>
